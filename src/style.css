@@ -1,0 +1,536 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap');
+
+/* =========================================
+   1. VARIABLES & THEME
+   ========================================= */
+:root {
+    /* Colors */
+    --primary: #FF5722;
+    /* Deep Orange */
+    --primary-dark: #E64A19;
+    --primary-light: #FFCCBC;
+    --primary-bg: #FFF3E0;
+    /* Very light orange for backgrounds */
+
+    --text-main: #2D3436;
+    --text-sec: #636E72;
+    --text-light: #B2BEC3;
+
+    --bg-app: #F5F6FA;
+    /* Light Grey/Blue Tint */
+    --bg-card: #FFFFFF;
+
+    --border: #E0E0E0;
+
+    /* Spacing */
+    --gap-sm: 8px;
+    --gap-md: 16px;
+    --gap-lg: 24px;
+    --gap-xl: 32px;
+
+    /* UI Elements */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-float: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+    /* Fonts */
+    --font-ui: 'Inter', sans-serif;
+    --font-num: 'Outfit', sans-serif;
+}
+
+/* =========================================
+   2. RESET & BASE
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    line-height: 1.5;
+    height: 100vh;
+    overflow: hidden;
+    /* App container handles scrolling */
+}
+
+input,
+select,
+button {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* =========================================
+   3. APP LAYOUT
+   ========================================= */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--bg-app);
+}
+
+/* Header */
+.app-header {
+    flex-shrink: 0;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    z-index: 50;
+    padding: 0 var(--gap-md);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.brand-icon {
+    font-size: 1.5rem;
+}
+
+/* Main Content Area */
+.app-main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    /* Important for separate scrolling */
+    position: relative;
+    padding: var(--gap-md);
+    gap: var(--gap-md);
+}
+
+/* Left Pane: Controls (Scrollable) */
+.controls-pane {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 100px;
+    /* Space for bottom scroll */
+    /* Hide scrollbar for cleaner look */
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-light) transparent;
+}
+
+.controls-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Right Pane: Results (Sticky) */
+.results-pane {
+    flex: 0 0 360px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--gap-lg);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    height: fit-content;
+    max-height: 100%;
+}
+
+/* =========================================
+   4. COMPONENTS
+   ========================================= */
+
+/* Section Titles */
+.section-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: var(--text-sec);
+    margin: var(--gap-lg) 0 var(--gap-sm) var(--gap-sm);
+}
+
+.section-title:first-child {
+    margin-top: 0;
+}
+
+/* Cards */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--gap-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    margin-bottom: var(--gap-md);
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: var(--gap-lg);
+}
+
+.form-group:last-child {
+    margin-bottom: 0;
+}
+
+.form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: var(--gap-sm);
+}
+
+.text-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-sec);
+}
+
+.highlight-value {
+    font-family: var(--font-num);
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.highlight-value small {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    font-weight: 500;
+    margin-left: 2px;
+}
+
+/* SELECT INPUT */
+.select-wrapper {
+    position: relative;
+}
+
+.input-select {
+    width: 100%;
+    padding: 12px 16px;
+    appearance: none;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-app);
+    color: var(--text-main);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.input-select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+}
+
+.select-arrow {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--text-sec);
+}
+
+/* STEPPER (Ball Count) */
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-app);
+    border-radius: var(--radius-md);
+    padding: 6px;
+    border: 1px solid var(--border);
+}
+
+.btn-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.1s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-icon:active {
+    transform: scale(0.96);
+    background: var(--border);
+}
+
+.stepper input {
+    width: 60px;
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-family: var(--font-num);
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-main);
+}
+
+.stepper input:focus {
+    outline: none;
+}
+
+/* RANGE SLIDER (Custom) */
+.range-wrapper {
+    height: 32px;
+    display: flex;
+    align-items: center;
+}
+
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+/* Track */
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Thumb */
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 24px;
+    width: 24px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 2px solid var(--primary);
+    cursor: pointer;
+    margin-top: -9px;
+    /* Center on track */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s;
+}
+
+input[type=range]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+input[type=range]:focus::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px var(--primary-bg);
+}
+
+/* RESULT ITEMS */
+.results-header h2 {
+    font-size: 1.25rem;
+    margin-bottom: var(--gap-md);
+    color: var(--text-main);
+}
+
+.total-summary-mini {
+    display: none;
+}
+
+/* Hidden on desktop */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gap-md);
+    margin-bottom: var(--gap-lg);
+}
+
+.result-card {
+    background: var(--bg-app);
+    padding: var(--gap-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+    border: 1px solid transparent;
+}
+
+.result-card.highlight {
+    background: var(--primary-bg);
+    border-color: var(--primary-light);
+}
+
+.result-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-sec);
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.result-value {
+    display: block;
+    font-family: var(--font-num);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.result-card.highlight .result-value {
+    color: var(--primary-dark);
+}
+
+.result-value small {
+    font-size: 0.6em;
+    color: var(--text-light);
+}
+
+/* Total Footer */
+.total-summary-card {
+    margin-top: auto;
+    background: var(--primary-dark);
+    color: white;
+    padding: var(--gap-md);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(230, 74, 25, 0.4);
+}
+
+.summary-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.summary-row .summary-val {
+    font-family: var(--font-num);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.summary-row.sub {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin-top: 4px;
+    font-weight: 400;
+}
+
+/* =========================================
+   5. MOBILE RESPONSIVE (Bottom Sheet)
+   ========================================= */
+@media (max-width: 900px) {
+    .app-main {
+        flex-direction: column;
+        padding: 0;
+        gap: 0;
+    }
+
+    .controls-pane {
+        width: 100%;
+        padding: var(--gap-md);
+        padding-bottom: 240px;
+        /* Crucial: Space so content isn't behind sheet */
+    }
+
+    .controls-wrapper {
+        max-width: 100%;
+    }
+
+    .results-pane {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 85vh;
+        /* Allow expansion if needed */
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+        z-index: 100;
+        padding: var(--gap-md);
+
+        /* Flex adjustments for compact view */
+        flex: none;
+        /* Disable flex-basis */
+    }
+
+    .drag-handle {
+        width: 48px;
+        height: 5px;
+        background: var(--border);
+        border-radius: 10px;
+        margin: 0 auto 12px auto;
+    }
+
+    /* Modern Mobile Header for Results */
+    .results-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--gap-md);
+    }
+
+    .results-header h2 {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .total-summary-mini {
+        display: block;
+        background: var(--primary-bg);
+        color: var(--primary-dark);
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-family: var(--font-num);
+        font-weight: 700;
+        font-size: 0.9rem;
+    }
+
+    /* Horizontal scroll for grid on mobile to save space */
+    .results-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: var(--gap-sm);
+        padding-bottom: 8px;
+        /* space for scrollbar if any */
+        scrollbar-width: none;
+        /* Hide scrollbar */
+    }
+
+    .results-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .result-card {
+        min-width: 80px;
+        flex: 1;
+        padding: 10px;
+    }
+
+    .result-value {
+        font-size: 1.2rem;
+    }
+
+    /* Hide large total card on mobile context if mini is enough, 
+       OR keep it. Let's keep it but styling can be compact. */
+    .total-summary-card {
+        margin-top: var(--gap-sm);
+        padding: var(--gap-md);
+    }
+}

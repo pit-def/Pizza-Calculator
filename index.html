@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Calculator</title>
+    <link rel="stylesheet" href="src/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FF6B6B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Language Toggle -->
+    <button id="lang-toggle" data-action="toggle-lang" class="lang-btn">IT</button>
+
+    <main id="app">
+
+        <!-- STEP 0: HOME -->
+        <section id="step-0" class="step active">
+            <div class="step-content centered">
+                <div class="hero-icon">🍕</div>
+                <h1 data-i18n="title">Calcola Pizza</h1>
+                <p data-i18n="subtitle">L'Impasto Perfetto</p>
+                <button class="btn-primary" data-action="set-step" data-value="1" data-i18n="startBtn">Inizia</button>
+            </div>
+        </section>
+
+        <!-- STEP 1: STYLE -->
+        <section id="step-1" class="step" style="display:none;">
+            <header>
+                <button class="btn-back" data-action="set-step" data-value="0">←</button>
+                <h2 data-i18n="step1Title">Scegli lo Stile</h2>
+            </header>
+            <div class="step-content">
+                <p class="step-desc" data-i18n="step1Desc">Scegli la tradizione per il tuo impasto.</p>
+
+                <div class="card-grid">
+                    <div class="style-card" data-action="select-style" data-value="napoletana">
+                        <div class="card-icon">🔵</div>
+                        <h3 data-i18n="napoletanaTitle">Napoletana</h3>
+                        <p data-i18n="napoletanaDesc">Soffice, alveolata e cornicione maculato.</p>
+                        <div class="check-mark">✓</div>
+                    </div>
+
+                    <div class="style-card" data-action="select-style" data-value="teglia">
+                        <div class="card-icon">🟧</div>
+                        <h3 data-i18n="tegliaTitle">Teglia Romana</h3>
+                        <p data-i18n="tegliaDesc">Alta, soffice come una focaccia, croccante sotto.</p>
+                        <div class="check-mark">✓</div>
+                    </div>
+                </div>
+            </div>
+            <footer class="footer-group">
+                <button class="btn-secondary" data-action="set-step" data-value="0" data-i18n="back">Indietro</button>
+                <button class="btn-primary" data-action="set-step" data-value="2" data-i18n="next">Avanti</button>
+            </footer>
+        </section>
+
+        <!-- STEP 2: QUANTITY -->
+        <section id="step-2" class="step" style="display:none;">
+            <header>
+                <button class="btn-back" data-action="set-step" data-value="1">←</button>
+                <h2 data-i18n="step2Title">Quante pizze?</h2>
+            </header>
+            <div class="step-content">
+                <p class="step-desc" data-i18n="step2Desc">Pronto per una pizzata!</p>
+
+                <!-- Ball Count Counter -->
+                <div class="counter-widget">
+                    <button class="btn-circle" data-action="change-count" data-value="dec">-</button>
+                    <div class="count-display">
+                        <span id="display-ballCount">4</span>
+                        <small data-i18n="pizzasLabel">PIZZE</small>
+                    </div>
+                    <button class="btn-circle" data-action="change-count" data-value="inc">+</button>
+                </div>
+
+                <!-- Ball Weight Slider -->
+                <div class="slider-group">
+                    <label>
+                        <span data-i18n="weightLabel">Peso Panetto (g)</span>
+                        <span id="display-ballWeight" class="val-badge">260</span>
+                    </label>
+                    <input type="range" min="100" max="1000" step="10" data-model="ballWeight">
+                </div>
+            </div>
+            <footer class="footer-group">
+                <button class="btn-secondary" data-action="set-step" data-value="1" data-i18n="back">Indietro</button>
+                <button class="btn-primary" data-action="set-step" data-value="3" data-i18n="next">Avanti</button>
+            </footer>
+        </section>
+
+        <!-- STEP 3: CHEMISTRY -->
+        <section id="step-3" class="step" style="display:none;">
+            <header>
+                <button class="btn-back" data-action="set-step" data-value="2">←</button>
+                <h2 data-i18n="step3Title">Chimica</h2>
+            </header>
+            <div class="step-content scrollable">
+                <p class="step-desc" data-i18n="step3Desc">Affina i tuoi ingredienti.</p>
+
+                <!-- Hydration -->
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <span class="icon">💧</span>
+                        <span data-i18n="hydration">Idratazione</span>
+                        <span id="display-hydration" class="val-badge">65</span><span class="unit">%</span>
+                    </div>
+                    <input type="range" min="50" max="100" step="1" data-model="hydration">
+                </div>
+
+                <!-- Salt -->
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <span class="icon">🧂</span>
+                        <span data-i18n="salt">Sale</span>
+                        <span id="display-saltPerLiter" class="val-badge">50</span><span class="unit">g/L</span>
+                    </div>
+                    <input type="range" min="0" max="70" step="1" data-model="saltPerLiter">
+                </div>
+
+                <!-- Oil -->
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <span class="icon">🫒</span>
+                        <span data-i18n="oil">Olio</span>
+                        <span id="display-fatPerLiter" class="val-badge">0</span><span class="unit">g/L</span>
+                    </div>
+                    <input type="range" min="0" max="100" step="5" data-model="fatPerLiter">
+                </div>
+
+                <!-- Time & Temp -->
+                <h3 class="section-title" data-i18n="timeTemp">Tempo & Temp</h3>
+
+                <div class="input-grid">
+                    <div class="input-box">
+                        <label data-i18n="totalTime">Totale (h)</label>
+                        <div class="mini-counter-input">
+                            <button class="btn-mini" data-action="adjust" data-field="hoursTotal"
+                                data-delta="-1">-</button>
+                            <input type="number" data-model="hoursTotal">
+                            <button class="btn-mini" data-action="adjust" data-field="hoursTotal"
+                                data-delta="1">+</button>
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label data-i18n="fridgeTime">Frigo (h)</label>
+                        <div class="mini-counter-input">
+                            <button class="btn-mini" data-action="adjust" data-field="hoursFridge"
+                                data-delta="-1">-</button>
+                            <input type="number" data-model="hoursFridge">
+                            <button class="btn-mini" data-action="adjust" data-field="hoursFridge"
+                                data-delta="1">+</button>
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label data-i18n="roomTemp">Ambiente (°C)</label>
+                        <div class="mini-counter-input">
+                            <button class="btn-mini" data-action="adjust" data-field="ambientTemp"
+                                data-delta="-1">-</button>
+                            <input type="number" data-model="ambientTemp">
+                            <button class="btn-mini" data-action="adjust" data-field="ambientTemp"
+                                data-delta="1">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yeast Type -->
+                <h3 class="section-title" data-i18n="yeastType">Tipo Lievito</h3>
+                <div class="toggle-group">
+                    <button class="yeast-option selected" data-action="set-yeast" data-value="fresh"
+                        data-i18n="freshYeast">Fresco</button>
+                    <button class="yeast-option" data-action="set-yeast" data-value="dry"
+                        data-i18n="dryYeast">Secco</button>
+                </div>
+
+            </div>
+            <footer class="footer-group">
+                <button class="btn-secondary" data-action="set-step" data-value="2" data-i18n="back">Indietro</button>
+                <button class="btn-primary" data-action="calculate-results" data-i18n="calculate">Calcola</button>
+            </footer>
+        </section>
+
+        <!-- STEP 4: RESULTS -->
+        <section id="step-4" class="step" style="display:none;">
+            <header class="results-header-container">
+                <button class="btn-back" data-action="set-step" data-value="3">←</button>
+                <div class="header-content">
+                    <h2 id="res-pizza-type">Pizza Type</h2>
+                    <p id="res-pizza-summary" class="res-summary-text">3 Balls • 250g • 65% Hydration</p>
+                </div>
+                <button class="btn-share" style="visibility: hidden;">share</button> <!-- Placeholder for balance -->
+            </header>
+
+            <div class="step-content scrollable">
+
+                <div class="pizza-visual">
+                    <div class="pizza-art">🍕</div>
+                </div>
+
+                <div class="ingredients-grid">
+                    <!-- Flour (Full Width) -->
+                    <div class="ing-card-colorful bg-flour">
+                        <div class="ing-icon-circle">🌾</div>
+                        <span class="ing-name" data-i18n="flour">Farina</span>
+                        <strong class="ing-amount"><span id="res-flour">0</span><small>g</small></strong>
+                    </div>
+
+                    <!-- Water (Full Width) -->
+                    <div class="ing-card-colorful bg-water">
+                        <div class="ing-icon-circle">💧</div>
+                        <span class="ing-name" data-i18n="water">Acqua</span>
+                        <strong class="ing-amount"><span id="res-water">0</span><small>g</small></strong>
+                    </div>
+
+                    <!-- Small Cards Row -->
+                    <div class="ing-row">
+                        <!-- Yeast -->
+                        <div class="ing-card-colorful bg-yeast">
+                            <div class="ing-icon-circle small">🦠</div>
+                            <span class="ing-name-small" data-i18n="yeastItem">Lievito</span>
+                            <strong class="ing-amount-small"><span id="res-yeast">0</span><small>g</small></strong>
+                        </div>
+
+                        <!-- Salt -->
+                        <div class="ing-card-colorful bg-salt">
+                            <div class="ing-icon-circle small">🧂</div>
+                            <span class="ing-name-small" data-i18n="saltItem">Sale</span>
+                            <strong class="ing-amount-small"><span id="res-salt">0</span><small>g</small></strong>
+                        </div>
+
+                        <!-- Oil (Hidden if 0 via JS) -->
+                        <div class="ing-card-colorful bg-oil" id="card-oil">
+                            <div class="ing-icon-circle small">🫒</div>
+                            <span class="ing-name-small" data-i18n="oilItem">Olio</span>
+                            <strong class="ing-amount-small"><span id="res-fat">0</span><small>g</small></strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timing Info -->
+                <div class="timing-card">
+                    <div class="timing-icon">🕒</div>
+                    <div class="timing-text">
+                        <strong id="res-timing-total">24h Total</strong>
+                        <span id="res-timing-breakdown">8h Room + 16h Fridge</span>
+                    </div>
+                </div>
+
+            </div>
+            <footer>
+                <button class="btn-primary" data-action="restart" data-i18n="restart">Ricomincia</button>
+            </footer>
+        </section>
+
+    </main>
+
+    <script type="module" src="src/js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW Registered!', reg))
+                    .catch(err => console.log('SW Reg Failed:', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
